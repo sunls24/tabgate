@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TabGate 设置</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="m-0 w-[340px] bg-white font-sans text-sm text-slate-900 antialiased">
+    <main class="p-5">
+      <header class="mb-6 flex items-start justify-between gap-4">
+        <div>
+          <h1 class="m-0 text-lg font-semibold leading-6 tracking-[-0.02em]">
+            TabGate
+          </h1>
+          <p class="mt-0.5 text-xs leading-4 text-slate-500">
+            Agent Gateway 连接
+          </p>
+        </div>
+        <div
+          class="status inline-flex min-h-6 shrink-0 items-center gap-1.5 rounded-full bg-slate-100 px-2 py-1 text-xs font-medium leading-4 text-slate-500 data-[state=connected]:bg-emerald-50 data-[state=connected]:text-emerald-700 data-[state=connecting]:bg-amber-50 data-[state=connecting]:text-amber-700 data-[state=disconnected]:bg-red-50 data-[state=disconnected]:text-red-700"
+          aria-live="polite"
+        >
+          <span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>
+          <span id="status-text">未配置</span>
+        </div>
+      </header>
+
+      <p
+        id="connection-error"
+        class="-mt-3 mb-5 rounded-md bg-red-50 px-3 py-2 text-xs leading-[18px] text-red-700 empty:hidden"
+        role="alert"
+      ></p>
+
+      <form id="gateway-form" class="flex flex-col" novalidate>
+        <div class="grid grid-cols-[72px_minmax(0,1fr)_72px] gap-2">
+          <div class="min-w-0">
+            <label
+              class="mb-1.5 block text-[13px] font-medium leading-5 text-slate-700"
+              for="gateway-protocol"
+            >协议</label>
+            <select
+              id="gateway-protocol"
+              class="h-9 w-full rounded-md border border-slate-300 bg-white px-2.5 text-[13px] text-slate-900 transition-colors duration-150 ease-out hover:border-slate-400 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200 motion-reduce:transition-none"
+              name="protocol"
+            >
+              <option value="">选择</option>
+              <option value="ws">ws</option>
+              <option value="wss">wss</option>
+            </select>
+          </div>
+
+          <div class="min-w-0">
+            <label
+              class="mb-1.5 block text-[13px] font-medium leading-5 text-slate-700"
+              for="gateway-host"
+            >地址</label>
+            <input
+              id="gateway-host"
+              class="h-9 w-full rounded-md border border-slate-300 bg-white px-2.5 text-[13px] text-slate-900 transition-colors duration-150 ease-out hover:border-slate-400 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200 motion-reduce:transition-none"
+              name="host"
+              type="text"
+              inputmode="url"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+
+          <div class="min-w-0">
+            <label
+              class="mb-1.5 block text-[13px] font-medium leading-5 text-slate-700"
+              for="gateway-port"
+            >端口</label>
+            <input
+              id="gateway-port"
+              class="h-9 w-full rounded-md border border-slate-300 bg-white px-2.5 text-[13px] text-slate-900 transition-colors duration-150 ease-out hover:border-slate-400 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200 motion-reduce:transition-none"
+              name="port"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+        <p
+          id="gateway-error"
+          class="mt-1.5 text-xs leading-[18px] text-red-600 empty:hidden"
+          role="alert"
+        ></p>
+
+        <div class="mt-3 flex gap-2">
+          <button
+            class="inline-flex min-h-9 cursor-pointer items-center justify-center rounded-md bg-slate-900 px-3 text-[13px] font-medium text-white transition-colors duration-150 ease-out hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 active:bg-slate-950 motion-reduce:transition-none"
+            type="submit"
+          >连接</button>
+          <button
+            id="clear-button"
+            class="inline-flex min-h-9 cursor-pointer items-center justify-center rounded-md border border-slate-300 bg-white px-3 text-[13px] font-medium text-slate-700 transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 active:bg-slate-100 motion-reduce:transition-none"
+            type="button"
+            hidden
+          >
+            清除
+          </button>
+        </div>
+      </form>
+
+      <section class="mt-5 border-t border-slate-200 pt-5" aria-labelledby="tags-title">
+        <h2 id="tags-title" class="m-0 text-sm font-semibold leading-5 text-slate-900">
+          Agent 标签
+        </h2>
+
+        <div
+          id="selected-tags"
+          class="mt-2.5 flex min-h-7 flex-wrap items-center gap-1.5"
+          aria-live="polite"
+        ></div>
+        <p id="empty-tags" class="mt-2.5 text-xs leading-5 text-slate-500">
+          当前未设置标签
+        </p>
+
+        <form id="tag-form" class="mt-2.5 flex gap-2" novalidate>
+          <label class="sr-only" for="tag-input">添加 Agent 标签</label>
+          <input
+            id="tag-input"
+            class="h-9 min-w-0 flex-1 rounded-md border border-slate-300 bg-white px-2.5 text-[13px] text-slate-900 transition-colors duration-150 ease-out hover:border-slate-400 focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-200 motion-reduce:transition-none"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="tag-help tag-error"
+          />
+          <button
+            class="inline-flex min-h-9 cursor-pointer items-center justify-center rounded-md border border-slate-300 bg-white px-3 text-[13px] font-medium text-slate-700 transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 active:bg-slate-100 motion-reduce:transition-none"
+            type="submit"
+          >添加</button>
+        </form>
+        <p id="tag-help" class="mt-1.5 text-xs leading-[18px] text-slate-500">
+          仅支持小写字母、数字以及 <code class="font-mono">. _ / -</code>
+        </p>
+        <p
+          id="tag-error"
+          class="mt-1 text-xs leading-[18px] text-red-600 empty:hidden"
+          role="alert"
+        ></p>
+      </section>
+    </main>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
